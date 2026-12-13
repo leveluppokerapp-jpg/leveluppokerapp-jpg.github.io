@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Up Poker — your tournament poker coach</title>
+<meta name="description" content="Level Up Poker: short daily tests, a table notebook for reads and tells, and league tools. Get better at tournament poker.">
+<meta property="og:title" content="Level Up Poker">
+<meta property="og:description" content="Your tournament poker coach and table notebook, in one app.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--g:#14613d;--d:#0e1d17;--gold:#d9a93a;--cream:#f7f3ea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:#1a1a1a;line-height:1.5}
+  .hero{background:var(--g);color:#fff;text-align:center;padding:36px 20px 40px}
+  .hero img{width:min(60vw,240px);height:auto}
+  .hero h1{font-size:30px;line-height:1.15;margin:14px 0 8px}
+  .hero p{font-size:18px;color:#e3f1e8;margin:0 auto 22px;max-width:520px}
+  .code{display:inline-block;background:var(--d);border-radius:14px;padding:10px 18px;margin:0 0 20px}
+  .code small{display:block;color:#c9e3d4;font-size:13px}.code b{font-size:28px;letter-spacing:.18em;color:var(--gold)}
+  .btn{display:block;max-width:420px;margin:0 auto;padding:18px;border-radius:14px;background:var(--gold);color:#1a1a1a;font-weight:800;font-size:19px;text-decoration:none}
+  .small{font-size:14px;color:#c9e3d4;margin-top:10px}
+  main{max-width:640px;margin:0 auto;padding:28px 20px 40px}
+  h2{color:#11502f;font-size:22px;margin:26px 0 10px}
+  .card{background:#fff;border:1px solid #e3dccb;border-radius:14px;padding:16px 18px;margin:0 0 12px}
+  .card b{color:#11502f}
+  ol{padding-left:22px}ol li{margin:0 0 8px}
+  footer{text-align:center;color:#5a5a52;font-size:13px;padding:10px 20px 30px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <img src="icon.png" alt="Level Up Poker logo">
+  <h1>Your tournament poker coach, in your pocket</h1>
+  <p>Short daily tests that find your leaks, a notebook for reads and tells at the table, and tools to run your league.</p>
+  <div class="code" id="codeBox" hidden><small id="codeLbl">Your friend's code</small><b id="code"></b></div>
+  <a class="btn" id="dl" href="https://github.com/leveluppokerapp-jpg/leveluppokerapp-jpg.github.io/releases/latest">Download for Android</a>
+  <p class="small" id="ver">Free to download · Coming soon to Google Play</p>
+</section>
+<main>
+  <h2>What you get</h2>
+  <div class="card"><b>Train.</b> 10-question tests once or twice a day at your level, with every answer explained. The app spots the topics you miss and builds a weekly lesson around them.</div>
+  <div class="card"><b>Play.</b> Log who's at your table, how they play and their tells. Get a game plan before you sit down and track your finishes, cashes and league points.</div>
+  <div class="card"><b>Run a league.</b> Invite players, run tournament nights with live knockouts, and handle points, no-shows, payouts and season reports.</div>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Tap <b>Download for Android</b> above.</li>
+    <li>When it finishes, open the file. If your phone asks, allow installs from your browser ("Install unknown apps").</li>
+    <li>Tap <b>Install</b>, open Level Up Poker and sign up.</li>
+    <li id="useCode" hidden>Go to <b>Settings → Refer a friend</b> and enter the code above under "Have a friend's code?".</li>
+    <li id="useLeague" hidden>Go to <b>Tracker → Leagues → Join a league</b> and enter the code above.</li>
+  </ol>
+  <p style="color:#5a5a52;font-size:14px">Android only for now. iPhone is planned.</p>
+</main>
+<footer>Level Up Poker · Marquee Marc Inc. · leveluppoker.app@gmail.com<br><a href="privacy.html">Privacy policy</a> · <a href="delete-account.html">Delete your account</a></footer>
+<script>
+  // ?code=XXXX (referral) or ?league=XXXXXX (league invite) shows the code to enter
+  const q = new URLSearchParams(location.search), ref = q.get('code'), lg = q.get('league');
+  const c = (ref || lg || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+  if (c) { document.getElementById('codeBox').hidden = false; document.getElementById('code').textContent = c;
+    if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; }
+    else document.getElementById('useCode').hidden = false; }
+  // point the button at the newest version
+  fetch('https://api.github.com/repos/leveluppokerapp-jpg/leveluppokerapp-jpg.github.io/releases/latest').then(r => r.json()).then(j => {
+    const a = (j.assets || []).find(x => /\.apk$/i.test(x.name)); if (!a) return;
+    document.getElementById('dl').href = a.browser_download_url;
+    const m = a.name.match(/v(\d+\.\d+\.\d+)/); if (m) document.getElementById('ver').textContent = `Version ${m[1]} · Free to download · Coming soon to Google Play`;
+  }).catch(() => {});
+</script>
+</body>
+</html>
