@@ -35,7 +35,7 @@
   <h1>Your tournament poker coach, in your pocket</h1>
   <p>Short daily tests that find your leaks, a notebook for reads and tells at the table, and tools to run your league.</p>
   <div class="code" id="codeBox" hidden><small id="codeLbl">Your friend's code</small><b id="code"></b></div>
-  <a class="btn" id="dl" href="https://github.com/leveluppokerapp-jpg/leveluppokerapp-jpg.github.io/releases/latest">Download for Android</a>
+  <a class="btn" id="dl" href="app/LevelUpPoker.apk">Download for Android</a>
   <p class="small" id="ver">Free to download · Coming soon to Google Play</p>
 </section>
 <main>
@@ -62,12 +62,8 @@
   if (c) { document.getElementById('codeBox').hidden = false; document.getElementById('code').textContent = c;
     if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; }
     else document.getElementById('useCode').hidden = false; }
-  // point the button at the newest version
-  fetch('https://api.github.com/repos/leveluppokerapp-jpg/leveluppokerapp-jpg.github.io/releases/latest').then(r => r.json()).then(j => {
-    const a = (j.assets || []).find(x => /\.apk$/i.test(x.name)); if (!a) return;
-    document.getElementById('dl').href = a.browser_download_url;
-    const m = a.name.match(/v(\d+\.\d+\.\d+)/); if (m) document.getElementById('ver').textContent = `Version ${m[1]} · Free to download · Coming soon to Google Play`;
-  }).catch(() => {});
+  // show the newest version number
+  fetch('version.json?t=' + Date.now()).then(r => r.json()).then(j => { if (j.version) document.getElementById('ver').textContent = `Version ${j.version} · Free to download · Coming soon to Google Play`; }).catch(() => {});
 </script>
 </body>
 </html>
