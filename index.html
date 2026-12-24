@@ -51,7 +51,7 @@
     <li>When it finishes, open the file. If your phone asks, allow installs from your browser ("Install unknown apps").</li>
     <li>Tap <b>Install</b>, open Level Up Poker and sign up.</li>
     <li id="useCode" hidden>Go to <b>Settings → Refer a friend</b> and enter the code above under "Have a friend's code?".</li>
-    <li id="useLeague" hidden>Come back to this page and tap <b>I have the app. Join my league</b>. Or type the code above when the app asks for it.</li>
+    <li id="useLeague" hidden>The app opens your league by itself. If it doesn't, come back to this page and tap <b>I have the app. Join my league</b>.</li>
   </ol>
   <p style="color:#5a5a52;font-size:14px">Android only for now. iPhone is planned.</p>
 </main>
@@ -61,7 +61,12 @@
   const q = new URLSearchParams(location.search), ref = q.get('code'), lg = q.get('league');
   const c = (ref || lg || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   if (c) { document.getElementById('codeBox').hidden = false; document.getElementById('code').textContent = c;
-    if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; document.getElementById('jl').hidden = false; document.getElementById('jb').href = 'leveluppoker://join?league=' + c; document.getElementById('dl').style.background = '#fff'; }
+    if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; document.getElementById('jl').hidden = false; // p and n say who the invite is for, so the app can fill in their name
+      const who = ['p', 'n'].map(k => q.get(k) ? '&' + k + '=' + encodeURIComponent(q.get(k).slice(0, 80)) : '').join('');
+      document.getElementById('jb').href = 'leveluppoker://join?league=' + c + who;
+      // the app reads this link the first time it opens, so nobody has to type the code
+      const keep = () => { const t = location.origin + '/?league=' + c + who; const old = () => { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (e) {} x.remove(); }; try { navigator.clipboard.writeText(t).catch(old); } catch (e) { old(); } };
+      document.getElementById('dl').addEventListener('click', keep); document.getElementById('dl').style.background = '#fff'; }
     else document.getElementById('useCode').hidden = false; }
   // show the newest version number
   fetch('version.json?t=' + Date.now()).then(r => r.json()).then(j => { if (j.version) document.getElementById('ver').textContent = `Version ${j.version} · Free to download · Coming soon to Google Play`; }).catch(() => {});
