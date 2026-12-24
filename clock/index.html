@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>Tournament clock · Level Up Poker</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#0e1d17;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
+  #ask{min-height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 90% at 50% 0,#1b6a45,#0e1d17 65%);text-align:center}
+  #ask[hidden]{display:none}#ask div{max-width:460px;width:100%}#ask img{width:130px}
+  h1{font:700 44px/1.05 'Barlow Condensed',sans-serif;margin:12px 0 8px}p{font-size:19px;line-height:1.45;color:#dbe8df;margin:0 0 20px}
+  label{display:block;font-weight:700;font-size:17px;margin:0 0 8px}
+  input{width:100%;height:84px;border:0;border-radius:18px;text-align:center;font:800 42px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:#fbf8f1;color:#11502f}
+  button.b{width:100%;height:68px;margin-top:14px;border:0;border-radius:18px;background:#d9a93a;color:#1a1400;font:800 22px Inter,sans-serif}
+  #m{min-height:28px;margin:16px 0 0;font-size:18px;color:#ffe2a6}
+</style>
+</head>
+<body>
+<section id="ask"><div><img src="../icon.png" alt="Level Up Poker"><h1>Tournament clock</h1><p>In the app, the admin taps Live, then "Show the clock on an iPad or TV" to get the code.</p>
+  <form id="f"><label for="c">Type the code</label><input id="c" maxlength="7" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><button class="b" type="submit">Show the clock</button></form><p id="m" role="status"></p></div></section>
+<script src="clock.js"></script>
+</body>
+</html>

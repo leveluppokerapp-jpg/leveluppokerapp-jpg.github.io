@@ -35,6 +35,7 @@
   <h1>Your tournament poker coach, in your pocket</h1>
   <p>Short daily tests that find your leaks, a notebook for reads and tells at the table, and tools to run your league.</p>
   <div class="code" id="codeBox" hidden><small id="codeLbl">Your friend's code</small><b id="code"></b></div>
+  <p style="margin:0 auto 14px" id="jl" hidden><a class="btn" id="jb" href="#">I have the app. Join my league</a></p>
   <a class="btn" id="dl" href="app/LevelUpPoker.apk">Download for Android</a>
   <p class="small" id="ver">Free to download · Coming soon to Google Play</p>
 </section>
@@ -50,7 +51,7 @@
     <li>When it finishes, open the file. If your phone asks, allow installs from your browser ("Install unknown apps").</li>
     <li>Tap <b>Install</b>, open Level Up Poker and sign up.</li>
     <li id="useCode" hidden>Go to <b>Settings → Refer a friend</b> and enter the code above under "Have a friend's code?".</li>
-    <li id="useLeague" hidden>Go to <b>Tracker → Leagues → Join a league</b> and enter the code above.</li>
+    <li id="useLeague" hidden>Come back to this page and tap <b>I have the app. Join my league</b>. Or type the code above when the app asks for it.</li>
   </ol>
   <p style="color:#5a5a52;font-size:14px">Android only for now. iPhone is planned.</p>
 </main>
@@ -60,7 +61,7 @@
   const q = new URLSearchParams(location.search), ref = q.get('code'), lg = q.get('league');
   const c = (ref || lg || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   if (c) { document.getElementById('codeBox').hidden = false; document.getElementById('code').textContent = c;
-    if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; }
+    if (lg) { document.getElementById('codeLbl').textContent = 'Your league invite code'; document.getElementById('useLeague').hidden = false; document.getElementById('jl').hidden = false; document.getElementById('jb').href = 'leveluppoker://join?league=' + c; document.getElementById('dl').style.background = '#fff'; }
     else document.getElementById('useCode').hidden = false; }
   // show the newest version number
   fetch('version.json?t=' + Date.now()).then(r => r.json()).then(j => { if (j.version) document.getElementById('ver').textContent = `Version ${j.version} · Free to download · Coming soon to Google Play`; }).catch(() => {});
