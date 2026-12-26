@@ -9,8 +9,8 @@ const q = new URLSearchParams(location.search), lg = q.get('league'), c = (q.get
 if (c && $('inv')) {
   $('inv').hidden = false; $('top').hidden = true; document.querySelector('.clock').hidden = true; $('code').textContent = c.length === 8 ? c.slice(0, 4) + ' ' + c.slice(4) : c;
   if (lg) { // p and n say who the invite is for, so the app can fill in their name
-    $('invL').hidden = false; const who = ['p', 'n'].map(k => q.get(k) ? '&' + k + '=' + encodeURIComponent(q.get(k).slice(0, 80)) : '').join('');
-    const nm = (q.get('n') || '').trim().split(' ')[0].slice(0, 20); $('invH').textContent = nm ? `${nm}, you're invited to a league` : "You're invited to a league"; $('jb').href = 'leveluppoker://join?league=' + c + who;
+    $('invL').hidden = false; const who = ['p', 'n'].map(k => q.get(k) ? '&' + k + '=' + encodeURIComponent(q.get(k).slice(0, 80)) : '').join('') + (q.get('d') === '1' ? '&d=1' : ''), deal = q.get('d') === '1';
+    const nm = (q.get('n') || '').trim().split(' ')[0].slice(0, 20); $('invH').textContent = nm ? `${nm}, you're invited to a league` : "You're invited to a league"; if (deal) { $('invH').textContent = nm ? `${nm}, you're invited to deal` : "You're invited to deal"; $('invL').querySelectorAll('li')[2].textContent = "Add your name. The admin says yes, and your table shows up on game night."; $('jb').textContent = 'I have the app. Be a dealer'; } $('jb').href = 'leveluppoker://join?league=' + c + who;
     // the app reads this link the first time it opens, so nobody has to type the code
     const keep = () => { const t = location.origin + '/?league=' + c + who, old = () => { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (e) {} x.remove(); }; try { navigator.clipboard.writeText(t).catch(old); } catch (e) { old(); } };
     document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', keep));
